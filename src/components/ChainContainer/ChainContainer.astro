@@ -9,7 +9,11 @@ interface Props {
   tokens: typeof token.tokens.chains;
 }
 
-const { tokens } = Astro.props;
+// Active chains first, retired ones last (stable sort keeps the original order)
+const { tokens: all } = Astro.props;
+const tokens = [...all].sort(
+  (a, b) => Number(!!a.retired) - Number(!!b.retired),
+);
 ---
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
